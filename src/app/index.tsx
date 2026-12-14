@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Pressable, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AboutScreen } from '@/components/about-screen';
 import { CreateLivingDexModal } from '@/components/create-living-dex-modal';
 import { FloatingTypesBackground } from '@/components/floating-types-background';
 import { GameDrawer } from '@/components/game-drawer';
@@ -26,6 +27,7 @@ const SECTION_TITLES: Record<DrawerSection, string> = {
   pokedex: 'Pokedex',
   boxes: 'Living Dex',
   settings: 'Settings',
+  about: 'About',
 };
 
 export default function HomeScreen() {
@@ -56,7 +58,9 @@ export default function HomeScreen() {
         ? activeTracker
           ? `${findGameById(activeTracker.gameId).title} · ${findDexMode(activeTracker.dexMode).shortLabel}${activeTracker.isShiny ? ' ✨' : ''}`
           : 'PC Box Tracker'
-        : 'Theme & Preferences';
+        : activeSection === 'settings'
+          ? 'Theme & Preferences'
+          : 'App Info & Credits';
   const rightMode =
     activeSection === 'pokedex'
       ? 'game'
@@ -178,6 +182,7 @@ export default function HomeScreen() {
               />
             ))}
           {activeSection === 'settings' && <SettingsScreen />}
+          {activeSection === 'about' && <AboutScreen />}
         </View>
       )}
 

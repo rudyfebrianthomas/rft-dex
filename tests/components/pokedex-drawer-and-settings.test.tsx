@@ -1,4 +1,5 @@
 import { fireEvent, screen } from '@testing-library/react-native';
+import { Linking } from 'react-native';
 
 const mockUseAuth = jest.fn();
 const mockUseLivingDex = jest.fn();
@@ -11,6 +12,7 @@ jest.mock('@/context/living-dex-context', () => ({
   useLivingDex: () => mockUseLivingDex(),
 }));
 
+import { AboutScreen } from '@/components/about-screen';
 import { GameDrawer } from '@/components/game-drawer';
 import { GamePickerList } from '@/components/game-picker-list';
 import { PokedexDrawer } from '@/components/pokedex-drawer';
@@ -56,6 +58,9 @@ describe('components/Drawer, Settings, and GamePicker', () => {
     await fireEvent.press(screen.getByText('Living Dex'));
     expect(onSelectSection).toHaveBeenCalledWith('boxes');
     expect(onClose).toHaveBeenCalled();
+
+    await fireEvent.press(screen.getByText('About'));
+    expect(onSelectSection).toHaveBeenCalledWith('about');
 
     await fireEvent.press(screen.getByRole('button', { name: /^Log out$/i }));
     expect(signOut).toHaveBeenCalledTimes(1);
@@ -111,5 +116,18 @@ describe('components/Drawer, Settings, and GamePicker', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Scarlet & Violet, Paldea' }));
     expect(onSelectGame).toHaveBeenCalledWith(findGameById('sv'));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders AboutScreen credits and opens external links', async () => {
+    const openUrlSpy = jest.spyOn(Linking, 'openURL').mockResolvedValueOnce();
+
+    await renderWithProviders(<AboutScreen />);
+
+    expect(screen.getByText('RFT Dex')).toBeOnTheScreen();
+    expect(screen.getByText('Rudy Febrian Thomas')).toBeOnTheScreen();
+    expect(screen.getByText('MIT License')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('link', { name: 'Pokemon Data: PokeAPI v2' }));
+    expect(openUrlSpy).toHaveBeenCalledWith('https://pokeapi.co');
   });
 });

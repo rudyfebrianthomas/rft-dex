@@ -63,5 +63,9 @@ describe('app/HomeScreen', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Open menu' }));
     await fireEvent.press(screen.getByText('Living Dex'));
     expect(screen.getByText('No Living Dex yet')).toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Open menu' }));
+    await fireEvent.press(screen.getByText('About'));
+    expect(screen.getByText('Details')).toBeOnTheScreen();
   });
 });

@@ -5,7 +5,7 @@ import type { LivingDexMode, LivingDexSlotEntry } from '@/types/pokemon';
 
 export type MaterialIconName = ComponentProps<typeof MaterialCommunityIcons>['name'];
 
-export type DrawerSection = 'pokedex' | 'boxes' | 'settings';
+export type DrawerSection = 'pokedex' | 'boxes' | 'settings' | 'about';
 
 export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
 

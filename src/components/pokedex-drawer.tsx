@@ -40,6 +40,12 @@ const DRAWER_ITEMS: readonly DrawerItemConfig[] = [
     description: 'Theme & app preferences',
     icon: 'cog',
   },
+  {
+    id: 'about',
+    label: 'About',
+    description: 'App info & credits',
+    icon: 'information-outline',
+  },
 ];
 
 export type PokedexDrawerProps = {
