@@ -8,6 +8,8 @@
 
 Cross-platform Pokemon Pokedex and cloud-synced Living Dex box tracker built with Expo Router, React Native, NativeWind, TanStack Query, and Supabase. Runs on Android, iOS, and Web from a single TypeScript codebase backed by PokeAPI and per-user Postgres persistence.
 
+**Live Demo:** [https://rft-dex.vercel.app](https://rft-dex.vercel.app)
+
 ![rft-dex preview](public/preview.webp)
 
 ## ✨ Features
@@ -17,6 +19,7 @@ Cross-platform Pokemon Pokedex and cloud-synced Living Dex box tracker built wit
 - **Cloud-Synced Living Dex (`src/components/living-dex-screen.tsx`)**: Sign in with Supabase email authentication to create, pin, reorder, rename, or delete trackers in `Living`, `Living Form`, `Final Form`, or `Final + Form` modes with `Normal` or `Shiny` sprites.
 - **Interactive PC Boxes (`src/components/living-dex-boxes.tsx`)**: Toggle individual Pokemon or entire boxes (`5x4` for Gen I/II, `6x5` for Gen III+) with swipeable box paging and modal jump pickers on mobile or multi-box grids on web.
 - **Drawer, Settings & About (`src/components/pokedex-drawer.tsx`, `src/components/settings-screen.tsx`, `src/components/about-screen.tsx`)**: Navigate between `Pokedex`, `Living Dex`, `Settings` (`System Default`, `Light`, `Dark` themes), and `About` (`RFT Dex` overview and `PokeAPI` link).
+- **Web Link Previews (`public/index.html`)**: Serves Open Graph and Twitter Card metadata pointing to `/preview.webp` for rich social share cards.
 
 ## 🧱 Architecture
 
@@ -77,8 +80,8 @@ Open Expo DevTools in your terminal, or run `npm run web`, `npm run android`, or
 
 ```bash
 npm start             # Start Expo development server
-npm run android       # Launch Android emulator/device target
-npm run ios           # Launch iOS simulator target
+npm run android       # Build and run native Android app
+npm run ios           # Build and run native iOS app
 npm run web           # Start Expo web target
 npm run lint          # Run ESLint via expo lint
 npm test              # Run Jest test suite
@@ -106,7 +109,7 @@ Configured with Jest (`jest.config.js`), `jest-expo`, and `@testing-library/reac
 
 ## 📦 Deployment
 
-Configured for static web hosting on Vercel in `vercel.json`, running `npx expo export --platform web` into `dist` with a catch-all rewrite to `/index.html` for client-side Expo Router routes.
+Configured for static web hosting on Vercel in `vercel.json`, running `npx expo export --platform web` into `dist` with a catch-all rewrite to `/index.html` for client-side Expo Router routes. Android APK builds are distributed via GitHub Releases (`v1.0.0`).
 
 ## 📁 Project Structure
 
@@ -114,6 +117,7 @@ Configured for static web hosting on Vercel in `vercel.json`, running `npx expo 
 rft-dex/
 ├── assets/
 ├── public/
+│   ├── index.html
 │   └── preview.webp
 ├── src/
 │   ├── app/
