@@ -118,14 +118,14 @@ describe('components/Drawer, Settings, and GamePicker', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('renders AboutScreen info and opens API links', async () => {
+  it('renders AboutScreen info without Supabase and opens PokeAPI link', async () => {
     const openUrlSpy = jest.spyOn(Linking, 'openURL').mockResolvedValueOnce();
 
     await renderWithProviders(<AboutScreen />);
 
     expect(screen.getByText('RFT Dex')).toBeOnTheScreen();
     expect(screen.getByText('PokeAPI')).toBeOnTheScreen();
-    expect(screen.getByText('Supabase')).toBeOnTheScreen();
+    expect(screen.queryByText(/Supabase/i)).toBeNull();
 
     await fireEvent.press(
       screen.getByRole('link', {
