@@ -5,6 +5,7 @@ module.exports = {
   testMatch: ['<rootDir>/tests/**/*.test.{ts,tsx}'],
   setupFilesAfterEnv: ['<rootDir>/tests/setup.ts'],
   moduleNameMapper: {
+    '^@/assets/(.*)$': '<rootDir>/assets/$1',
     '\\.(css|less|scss)$': '<rootDir>/tests/mocks/style-mock.ts',
   },
   transformIgnorePatterns: [

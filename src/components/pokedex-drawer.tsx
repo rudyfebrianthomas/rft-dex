@@ -1,4 +1,6 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Image } from 'expo-image';
+import { cssInterop } from 'nativewind';
 import { Pressable, View } from 'react-native';
 
 import { SlideDrawer } from '@/components/slide-drawer';
@@ -7,6 +9,8 @@ import { useAuth } from '@/context/auth-context';
 import { useLivingDex } from '@/context/living-dex-context';
 import { useTheme } from '@/hooks/use-theme';
 import type { DrawerSection, MaterialIconName } from '@/types/app';
+
+const BrandIconImage = cssInterop(Image, { className: 'style' });
 
 export type { DrawerSection } from '@/types/app';
 
@@ -66,9 +70,12 @@ export function PokedexDrawer({
       closeLabel="Close menu"
       onClose={onClose}
       headerLeading={
-        <View className="size-9 items-center justify-center rounded-xl bg-white/20">
-          <MaterialCommunityIcons name="pokeball" size={20} color={theme.onHeader} />
-        </View>
+        <BrandIconImage
+          source={require('@/assets/icon.webp')}
+          contentFit="cover"
+          accessible={false}
+          className="size-9 rounded-xl"
+        />
       }>
       <View className="flex-1 justify-between p-3">
         <View className="gap-2">
