@@ -1,9 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import Constants from 'expo-constants';
 import { Image } from 'expo-image';
 import { cssInterop } from 'nativewind';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -12,140 +10,89 @@ import type { MaterialIconName } from '@/types/app';
 
 const BrandIconImage = cssInterop(Image, { className: 'style' });
 
-type AboutItem = {
-  label: string;
-  value: string;
+type ApiItem = {
+  name: string;
+  description: string;
   icon: MaterialIconName;
-  url?: string;
+  url: string;
 };
 
-const ABOUT_ITEMS: readonly AboutItem[] = [
+const API_ITEMS: readonly ApiItem[] = [
   {
-    label: 'Developer',
-    value: 'Rudy Febrian Thomas',
-    icon: 'account-outline',
-  },
-  {
-    label: 'Pokemon Data',
-    value: 'PokeAPI v2',
+    name: 'PokeAPI',
+    description: 'Pokemon data, stats, moves, encounters, and sprites',
     icon: 'database-outline',
     url: 'https://pokeapi.co',
   },
   {
-    label: 'Cloud Sync',
-    value: 'Supabase',
+    name: 'Supabase',
+    description: 'Authentication and cloud Living Dex box sync',
     icon: 'cloud-outline',
     url: 'https://supabase.com',
   },
-  {
-    label: 'Source Code',
-    value: 'GitHub',
-    icon: 'github',
-    url: 'https://github.com/rudyfebrianthomas/rft-dex',
-  },
-  {
-    label: 'License',
-    value: 'MIT License',
-    icon: 'scale-balance',
-  },
 ];
 
-/** App info, credits, and external links screen. */
+/** Centered About screen with app icon, title, purpose, and APIs used. */
 export function AboutScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const version = Constants.expoConfig?.version ?? '1.0.0';
 
   return (
     <ScrollView
       className="flex-1"
       showsVerticalScrollIndicator={false}
-      contentContainerClassName="gap-4 p-4"
+      contentContainerClassName="flex-grow justify-center gap-6 p-4"
       contentContainerStyle={{ paddingBottom: Math.max(insets.bottom, 24) }}>
-      <View className="flex-row items-center gap-3.5 rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+      <View className="items-center gap-3 px-2">
         <BrandIconImage
           source={require('@/assets/icon.webp')}
           contentFit="cover"
           accessible={false}
-          className="size-14 rounded-2xl"
+          className="size-24 rounded-3xl"
         />
-        <View className="flex-1 gap-0.5">
-          <View className="flex-row items-center gap-2">
-            <ThemedText className="text-lg font-bold leading-6">RFT Dex</ThemedText>
-            <View className="rounded-full bg-red-50 px-2 py-0.5 dark:bg-[#3B1115]">
-              <ThemedText themeColor="accentText" className="text-[11px] font-bold">
-                v{version}
-              </ThemedText>
-            </View>
-          </View>
-          <ThemedText themeColor="textSecondary" className="text-xs leading-4">
-            Cross-platform Pokemon Pokedex and cloud-synced Living Dex box tracker.
-          </ThemedText>
-        </View>
+        <ThemedText className="text-center text-2xl font-bold leading-8">
+          RFT Dex
+        </ThemedText>
+        <ThemedText
+          themeColor="textSecondary"
+          className="max-w-md text-center text-sm leading-5">
+          A cross-platform Pokedex and Living Dex box tracker used to browse Pokemon by game,
+          inspect stats and evolutions, and track caught PC boxes.
+        </ThemedText>
       </View>
 
       <View className="gap-2">
         <ThemedText
           themeColor="textSecondary"
           className="px-1 text-xs font-bold uppercase tracking-wider">
-          Details
+          APIs Used
         </ThemedText>
 
         <View className="overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-          {ABOUT_ITEMS.map((item, index) => {
-            const rowClassName = [
-              'min-h-14 flex-row items-center gap-3 px-4 py-3',
-              index > 0 && 'border-t border-zinc-200 dark:border-zinc-800',
-              item.url && 'cursor-pointer active:opacity-80',
-            ]
-              .filter(Boolean)
-              .join(' ');
-
-            const content = (
-              <>
-                <MaterialCommunityIcons
-                  name={item.icon}
-                  size={20}
-                  color={item.url ? theme.accentText : theme.textSecondary}
-                />
-                <View className="flex-1 gap-0.5">
-                  <ThemedText className="text-[15px] font-semibold leading-5">
-                    {item.label}
-                  </ThemedText>
-                  <ThemedText themeColor="textSecondary" className="text-xs leading-4">
-                    {item.value}
-                  </ThemedText>
-                </View>
-                {item.url && (
-                  <MaterialCommunityIcons
-                    name="open-in-new"
-                    size={16}
-                    color={theme.textSecondary}
-                  />
-                )}
-              </>
-            );
-
-            if (item.url) {
-              const targetUrl = item.url;
-              return (
-                <Pressable
-                  key={item.label}
-                  accessibilityRole="link"
-                  accessibilityLabel={`${item.label}: ${item.value}`}
-                  onPress={() => void Linking.openURL(targetUrl)}
-                  className={rowClassName}>
-                  {content}
-                </Pressable>
-              );
-            }
-
-            return (
-              <View key={item.label} className={rowClassName}>
-                {content}
+          {API_ITEMS.map((item, index) => (
+            <Pressable
+              key={item.name}
+              accessibilityRole="link"
+              accessibilityLabel={`${item.name}: ${item.description}`}
+              onPress={() => void Linking.openURL(item.url)}
+              className={[
+                'min-h-14 cursor-pointer flex-row items-center gap-3 px-4 py-3 active:opacity-80',
+                index > 0 && 'border-t border-zinc-200 dark:border-zinc-800',
+              ]
+                .filter(Boolean)
+                .join(' ')}>
+              <MaterialCommunityIcons name={item.icon} size={20} color={theme.accentText} />
+              <View className="flex-1 gap-0.5">
+                <ThemedText className="text-[15px] font-semibold leading-5">
+                  {item.name}
+                </ThemedText>
+                <ThemedText themeColor="textSecondary" className="text-xs leading-4">
+                  {item.description}
+                </ThemedText>
               </View>
-            );
-          })}
+              <MaterialCommunityIcons name="open-in-new" size={16} color={theme.textSecondary} />
+            </Pressable>
+          ))}
         </View>
       </View>
     </ScrollView>

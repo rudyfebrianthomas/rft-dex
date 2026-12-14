@@ -66,6 +66,6 @@ describe('app/HomeScreen', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Open menu' }));
     await fireEvent.press(screen.getByText('About'));
-    expect(screen.getByText('Details')).toBeOnTheScreen();
+    expect(screen.getByText('APIs Used')).toBeOnTheScreen();
   });
 });

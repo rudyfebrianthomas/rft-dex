@@ -60,7 +60,7 @@ export default function HomeScreen() {
           : 'PC Box Tracker'
         : activeSection === 'settings'
           ? 'Theme & Preferences'
-          : 'App Info & Credits';
+          : 'App Info';
   const rightMode =
     activeSection === 'pokedex'
       ? 'game'

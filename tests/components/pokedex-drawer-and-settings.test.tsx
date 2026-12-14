@@ -118,16 +118,20 @@ describe('components/Drawer, Settings, and GamePicker', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('renders AboutScreen credits and opens external links', async () => {
+  it('renders AboutScreen info and opens API links', async () => {
     const openUrlSpy = jest.spyOn(Linking, 'openURL').mockResolvedValueOnce();
 
     await renderWithProviders(<AboutScreen />);
 
     expect(screen.getByText('RFT Dex')).toBeOnTheScreen();
-    expect(screen.getByText('Rudy Febrian Thomas')).toBeOnTheScreen();
-    expect(screen.getByText('MIT License')).toBeOnTheScreen();
+    expect(screen.getByText('PokeAPI')).toBeOnTheScreen();
+    expect(screen.getByText('Supabase')).toBeOnTheScreen();
 
-    await fireEvent.press(screen.getByRole('link', { name: 'Pokemon Data: PokeAPI v2' }));
+    await fireEvent.press(
+      screen.getByRole('link', {
+        name: 'PokeAPI: Pokemon data, stats, moves, encounters, and sprites',
+      })
+    );
     expect(openUrlSpy).toHaveBeenCalledWith('https://pokeapi.co');
   });
 });

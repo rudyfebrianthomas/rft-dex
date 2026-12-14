@@ -43,7 +43,7 @@ const DRAWER_ITEMS: readonly DrawerItemConfig[] = [
   {
     id: 'about',
     label: 'About',
-    description: 'App info & credits',
+    description: 'App info',
     icon: 'information-outline',
   },
 ];
